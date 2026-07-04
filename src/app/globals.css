@@ -3333,6 +3333,64 @@ body.has-mobile-sticky-cta {
   position: relative;
 }
 
+.mobile-nav__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  align-content: start;
+  padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 0.75rem 0.75rem;
+  pointer-events: none;
+}
+
+.mobile-nav__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(2, 5, 12, 0.78);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.mobile-nav__panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  border-radius: 1.1rem;
+  background: rgba(5, 13, 26, 0.98);
+  box-shadow: 0 24px 64px rgba(2, 5, 12, 0.72);
+  pointer-events: auto;
+}
+
+.mobile-nav__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.12);
+  padding: 0.85rem 1rem;
+}
+
+.mobile-nav__close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  border-radius: 0.65rem;
+  background: rgba(10, 17, 32, 0.72);
+  cursor: pointer;
+}
+
+.mobile-nav__close:focus-visible {
+  outline: 3px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+
 .site-header--sticky {
   position: sticky;
   top: 0;
@@ -3388,30 +3446,14 @@ body.has-mobile-sticky-cta {
 }
 
 .mobile-nav__menu {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
   display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  padding: calc(4.75rem + env(safe-area-inset-top, 0px)) 1.25rem 1.5rem;
-  background: rgba(5, 13, 26, 0.98);
-  overflow-y: auto;
-}
-
-.mobile-nav__backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  border: 0;
-  background: rgba(2, 5, 12, 0.72);
-  backdrop-filter: blur(6px);
-  cursor: pointer;
+  gap: 0.25rem;
+  padding: 0.55rem;
 }
 
 .mobile-nav__menu a {
   display: block;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1rem;
   border-radius: 0.85rem;
   font-size: 1rem;
   font-weight: 600;
@@ -3419,7 +3461,8 @@ body.has-mobile-sticky-cta {
 }
 
 .mobile-nav__menu a:hover,
-.mobile-nav__menu a:focus-visible {
+.mobile-nav__menu a:focus-visible,
+.mobile-nav__menu a:active {
   background: rgba(37, 99, 235, 0.16);
   color: white;
 }
