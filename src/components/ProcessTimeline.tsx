@@ -115,7 +115,7 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
   );
 
   return (
-    <section id="process" ref={scope} data-section-label="Process" className="section-shell section-deferred process-timeline">
+    <section id="process" ref={scope} data-section-label="Process" className="section-shell process-timeline">
       <div className="process-timeline-pin mx-auto grid max-w-7xl gap-12 px-6 py-14 sm:px-8 sm:py-24 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:px-10 lg:py-0">
         <div className="motion-reveal">
           <p className="brand-eyebrow">How work starts</p>

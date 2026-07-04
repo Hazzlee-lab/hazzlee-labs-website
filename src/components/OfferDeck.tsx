@@ -100,7 +100,7 @@ export default function OfferDeck({ offers }: OfferDeckProps) {
     <section
       id="offers"
       data-section-label="Entry Offers"
-      className="offers-section section-shell section-deferred mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-20 lg:px-10"
+      className="offers-section section-shell mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-20 lg:px-10"
     >
       <div className="motion-reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">

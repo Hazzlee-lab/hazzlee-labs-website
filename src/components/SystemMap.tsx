@@ -377,7 +377,7 @@ export default function SystemMap({ offers }: SystemMapProps) {
       id="systems"
       ref={scope}
       data-section-label="Systems"
-      className="system-journey section-shell section-deferred"
+      className="system-journey section-shell"
       aria-labelledby="then-expand-title"
     >
       <div className="system-static-intro mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
