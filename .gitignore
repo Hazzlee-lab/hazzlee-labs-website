@@ -46,6 +46,9 @@ config/
 opencode.json
 .vscode/
 
+# concept-2 source videos and working files (site serves public/concept2 instead)
+/concept2-assets/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
