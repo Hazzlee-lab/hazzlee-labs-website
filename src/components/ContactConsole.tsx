@@ -100,7 +100,7 @@ export default function ContactConsole({ initialLeadType = "Health Check" }: Con
     <section
       id="contact"
       data-section-label="Contact"
-      className="section-shell mx-auto grid max-w-7xl gap-12 px-6 py-24 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:px-10"
+      className="section-shell section-deferred mx-auto grid max-w-7xl gap-12 px-6 py-14 sm:px-8 sm:py-24 lg:grid-cols-[0.92fr_1.08fr] lg:px-10"
     >
       <div className="motion-reveal">
         <p className="brand-eyebrow">Start the conversation</p>
@@ -142,11 +142,11 @@ export default function ContactConsole({ initialLeadType = "Health Check" }: Con
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="form-field block">
             <span>Name</span>
-            <input required name="name" maxLength={100} placeholder="Your name" />
+            <input required name="name" maxLength={100} placeholder="Your name" autoComplete="name" />
           </label>
           <label className="form-field block">
             <span>Email</span>
-            <input required type="email" name="email" maxLength={254} placeholder="you@example.com" />
+            <input required type="email" name="email" maxLength={254} placeholder="you@example.com" autoComplete="email" inputMode="email" />
           </label>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -190,6 +190,7 @@ export default function ContactConsole({ initialLeadType = "Health Check" }: Con
             minLength={10}
             maxLength={2000}
             placeholder="Tell me what you want to build, fix, automate, audit, or launch."
+            enterKeyHint="send"
           />
         </label>
         <div aria-live="polite" role="status">

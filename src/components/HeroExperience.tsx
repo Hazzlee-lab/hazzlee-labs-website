@@ -1,7 +1,7 @@
-import BrandLogo, { BrandHeaderLogo, BrandLambdaMark } from "./BrandLogo";
+import BrandLogo, { BrandHeaderLogo } from "./BrandLogo";
 import HeroCodeRain from "./HeroCodeRain";
+import HeroCapabilityModule from "./HeroCapabilityModule";
 import MobileNav from "./MobileNav";
-import OfferLeadLink from "./OfferLeadLink";
 import TrackedLink from "./TrackedLink";
 import type { LeadType } from "@/lib/leads";
 
@@ -39,7 +39,7 @@ export default function HeroExperience({ capabilities }: HeroExperienceProps) {
       <div aria-hidden="true" className="brand-grid absolute inset-0 opacity-55" />
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-8 px-5 py-5 sm:gap-12 sm:px-8 sm:py-8 lg:px-10">
-        <header className="site-header flex flex-wrap items-center justify-between gap-3 sm:gap-5">
+        <header className="site-header site-header--sticky flex flex-wrap items-center justify-between gap-3 sm:gap-5">
           <a href="#top" className="group inline-flex shrink-0 items-center" aria-label="Hazzlee Labs home">
             <BrandHeaderLogo />
           </a>
@@ -55,7 +55,8 @@ export default function HeroExperience({ capabilities }: HeroExperienceProps) {
               analyticsLabel="Start a build"
               className="magnetic-button inline-flex rounded-lg px-3 py-2 text-xs font-semibold text-white sm:rounded-xl sm:px-4 sm:text-sm"
             >
-              <span>Start a build</span>
+              <span className="hidden min-[380px]:inline">Start a build</span>
+              <span className="min-[380px]:hidden">Contact</span>
             </TrackedLink>
             <MobileNav links={navLinks} />
           </div>
@@ -112,43 +113,7 @@ export default function HeroExperience({ capabilities }: HeroExperienceProps) {
               </div>
             </div>
 
-            <div className="hero-module relative z-10 rounded-[1.5rem] border border-[rgba(37,99,235,0.26)] bg-[rgba(5,13,26,0.82)] p-3 shadow-2xl shadow-blue-950/40 backdrop-blur-xl sm:rounded-[2rem] sm:p-6">
-              <div className="rounded-[1.2rem] border border-[rgba(37,99,235,0.34)] bg-[rgba(10,17,32,0.72)] p-4 sm:rounded-[1.5rem] sm:p-5">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="inline-flex items-center gap-2.5">
-                    <BrandLogo variant="icon" decorative className="h-6 w-6 shrink-0" />
-                    <p className="brand-eyebrow">Start here</p>
-                  </span>
-                  <span className="status-dot hidden sm:inline-flex">runtime active</span>
-                </div>
-                <div className="mt-4 grid gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-3">
-                  {capabilities.map((capability, index) => (
-                    <OfferLeadLink
-                      key={capability.label}
-                      href="#contact"
-                      leadType={capability.leadType}
-                      data-analytics-location="hero_capability"
-                      className={`capability-tile items-center gap-2 ${index > 3 ? "hidden sm:flex" : "flex"}`}
-                    >
-                      <BrandLambdaMark className="h-3.5 w-3.5 shrink-0" />
-                      <span>{capability.label}</span>
-                    </OfferLeadLink>
-                  ))}
-                </div>
-                <TrackedLink
-                  href="#contact"
-                  analyticsLocation="hero_module"
-                  analyticsLabel="Request a Website Checkup"
-                  className="mt-4 block rounded-2xl bg-[var(--brand-blue)] p-4 text-white transition hover:bg-[#3b82f6] sm:mt-6 sm:p-5"
-                >
-                  <p className="text-sm font-black uppercase tracking-[0.22em]">Primary CTA</p>
-                  <p className="font-display mt-2 text-xl font-semibold tracking-tight sm:text-2xl">Request a Website Checkup</p>
-                  <p className="mt-2 text-sm leading-6 text-blue-50">
-                    Fast entry offer. Useful for rescue, speed, design, development, audits, and the bigger systems work that can follow.
-                  </p>
-                </TrackedLink>
-              </div>
-            </div>
+            <HeroCapabilityModule capabilities={capabilities} />
           </div>
         </div>
       </div>

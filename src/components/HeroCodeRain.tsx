@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isMobileViewport } from "@/lib/motion";
 
 type IdleWindow = Window & {
   requestIdleCallback?: (callback: IdleRequestCallback, options?: IdleRequestOptions) => number;
@@ -118,10 +119,6 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function isMobileViewport() {
-  return window.matchMedia("(max-width: 700px)").matches;
-}
-
 function supportsPointerInteraction() {
   return window.matchMedia("(pointer: fine)").matches;
 }
@@ -143,8 +140,16 @@ function readObservedSize(entry: ResizeObserverEntry) {
 
 export default function HeroCodeRain({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [enableCanvas, setEnableCanvas] = useState(false);
 
   useEffect(() => {
+    if (prefersReducedMotion() || isMobileViewport()) return;
+    setEnableCanvas(true);
+  }, []);
+
+  useEffect(() => {
+    if (!enableCanvas) return;
+
     const canvasMaybe = canvasRef.current;
     if (!canvasMaybe) return;
     const canvasEl: HTMLCanvasElement = canvasMaybe;
@@ -474,7 +479,16 @@ export default function HeroCodeRain({ className = "" }: { className?: string })
       visibilityObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, []);
+  }, [enableCanvas]);
+
+  if (!enableCanvas) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`hero-code-rain-static ${className}`}
+      />
+    );
+  }
 
   return (
     <canvas

@@ -142,6 +142,52 @@ function CategoryIcon({ index }: { index: number }) {
   );
 }
 
+function JourneyStepIcon({ id }: { id: string }) {
+  if (id === "website") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 7.5h14v10H5z" />
+        <path d="M8.5 5.5h7v2h-7z" />
+        <path d="M8 11h8M8 14.5h5.5" />
+      </svg>
+    );
+  }
+
+  if (id === "crm") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5.5 7h13v10h-13z" />
+        <path d="M8.5 10.5h7M8.5 13.5h4.5" />
+      </svg>
+    );
+  }
+
+  if (id === "automation") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 7h4v4H7zM14 13h4v4h-4z" />
+        <path d="M11 9h3.2c2.2 0 3.8 1.4 3.8 3.4V13" />
+        <path d="M9 11v3.2c0 2.1 1.5 3.8 3.7 3.8H14" />
+      </svg>
+    );
+  }
+
+  if (id === "ai") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="6.5" />
+        <path d="M9.5 12h5M12 9.5v5" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5.5 16V9h3.5v7H5.5zm5.5 0V6h3.5v10H11zm5.5 0v-5.5H20V16H16.5z" />
+    </svg>
+  );
+}
+
 function NodeInterface({ id }: { id: string }) {
   if (id === "website") {
     return (
@@ -331,7 +377,7 @@ export default function SystemMap({ offers }: SystemMapProps) {
       id="systems"
       ref={scope}
       data-section-label="Systems"
-      className="system-journey section-shell"
+      className="system-journey section-shell section-deferred"
       aria-labelledby="then-expand-title"
     >
       <div className="system-static-intro mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
@@ -425,9 +471,12 @@ export default function SystemMap({ offers }: SystemMapProps) {
         </div>
       </div>
 
-      <div className="system-mobile-sequence mx-auto max-w-7xl px-6 pb-20 sm:px-8 lg:px-10" aria-label="Then Expand mobile sequence">
+      <div className="system-mobile-sequence mx-auto max-w-7xl px-6 pb-14 sm:px-8 sm:pb-20 lg:px-10" aria-label="Then Expand mobile sequence">
         {journeySteps.map((step) => (
           <article key={step.id} className="system-mobile-step">
+            <span className="system-mobile-step__icon" aria-hidden="true">
+              <JourneyStepIcon id={step.id} />
+            </span>
             <p className="code-label">{step.label}</p>
             <h3>{step.title}</h3>
             <p>{step.body}</p>

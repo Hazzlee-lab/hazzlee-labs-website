@@ -3,9 +3,10 @@ export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** Aligns with Tailwind `sm` (640px): viewports below 640px are treated as mobile. */
 export function isMobileViewport() {
   if (typeof window === "undefined") return false;
-  return window.matchMedia("(max-width: 700px)").matches;
+  return window.matchMedia("(max-width: 639px)").matches;
 }
 
 export function deferAfterPaint(callback: () => void) {

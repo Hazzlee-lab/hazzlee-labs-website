@@ -5,6 +5,7 @@ import HeroExperience from "@/components/HeroExperience";
 import LazyContactConsole from "@/components/LazyContactConsole";
 import LazyProcessTimeline from "@/components/LazyProcessTimeline";
 import LazySystemMap from "@/components/LazySystemMap";
+import MobileStickyCta from "@/components/MobileStickyCta";
 import MotionScene from "@/components/MotionScene";
 import OfferDeck from "@/components/OfferDeck";
 import SiteFooter from "@/components/SiteFooter";
@@ -179,7 +180,7 @@ const faqJsonLd = {
 
 function CredibilitySection() {
   return (
-    <section id="proof" data-section-label="Proof" className="section-shell mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10">
+    <section id="proof" data-section-label="Proof" className="section-shell section-deferred mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-20 lg:px-10">
       <div className="motion-reveal max-w-3xl">
         <p className="brand-eyebrow">Why Hazzlee Labs</p>
         <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
@@ -202,7 +203,7 @@ function CredibilitySection() {
 
 function FounderSection() {
   return (
-    <section id="founder" data-section-label="Founder" className="section-shell mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10">
+    <section id="founder" data-section-label="Founder" className="section-shell section-deferred mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-20 lg:px-10">
       <div className="grid gap-8 rounded-[2rem] border border-[rgba(37,99,235,0.2)] bg-[rgba(5,13,26,0.74)] p-6 sm:p-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
         <div className="motion-reveal">
           <p className="brand-eyebrow">Founder-led</p>
@@ -264,7 +265,7 @@ function FounderSection() {
 
 function MidPageCta({ label, title, body }: { label: string; title: string; body: string }) {
   return (
-    <section className="section-shell mx-auto max-w-7xl px-6 py-14 sm:px-8 lg:px-10">
+    <section className="section-shell mx-auto max-w-7xl px-6 py-10 sm:px-8 sm:py-14 lg:px-10">
       <div className="motion-reveal rounded-[2rem] border border-[rgba(37,99,235,0.22)] bg-[rgba(5,13,26,0.78)] p-6 text-center sm:p-8">
         <p className="brand-eyebrow">{label}</p>
         <h2 className="font-display mx-auto mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
@@ -286,7 +287,7 @@ function MidPageCta({ label, title, body }: { label: string; title: string; body
 
 function FaqSection() {
   return (
-    <section id="faq" data-section-label="FAQ" className="section-shell mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10">
+    <section id="faq" data-section-label="FAQ" className="section-shell section-deferred mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-20 lg:px-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -375,6 +376,7 @@ export default function Home() {
       />
       <FaqSection />
       <SiteFooter />
+      <MobileStickyCta />
     </main>
   );
 }

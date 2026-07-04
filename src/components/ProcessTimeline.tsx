@@ -115,8 +115,8 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
   );
 
   return (
-    <section id="process" ref={scope} data-section-label="Process" className="section-shell process-timeline">
-      <div className="process-timeline-pin mx-auto grid max-w-7xl gap-12 px-6 py-24 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:px-10 lg:py-0">
+    <section id="process" ref={scope} data-section-label="Process" className="section-shell section-deferred process-timeline">
+      <div className="process-timeline-pin mx-auto grid max-w-7xl gap-12 px-6 py-14 sm:px-8 sm:py-24 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:px-10 lg:py-0">
         <div className="motion-reveal">
           <p className="brand-eyebrow">How work starts</p>
           <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
@@ -125,6 +125,13 @@ export default function ProcessTimeline({ steps }: ProcessTimelineProps) {
           <p className="mt-5 text-lg leading-8 text-slate-300">
             Hazzlee Labs should feel technical without being alien. The work starts by making the complex thing understandable, then building the useful version.
           </p>
+          <div className="process-mobile-track sm:hidden" aria-hidden="true">
+            {steps.map((step, index) => (
+              <span key={step.title} className={active === index ? "is-active" : ""}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            ))}
+          </div>
           <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.025] p-5">
             <p className="code-label">current phase</p>
             <p className="font-display mt-2 text-2xl font-semibold text-white">{steps[active]?.title}</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { prefersReducedMotion } from "@/lib/motion";
+import { isMobileViewport, prefersReducedMotion } from "@/lib/motion";
 
 type IdleWindow = Window & {
   requestIdleCallback?: (callback: IdleRequestCallback, options?: IdleRequestOptions) => number;
@@ -12,6 +12,7 @@ export default function MotionScene() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
+    const mobile = isMobileViewport();
     const animations: Animation[] = [];
     const observedElements = new Set<HTMLElement>();
     const idleWindow = window as IdleWindow;
@@ -88,6 +89,31 @@ export default function MotionScene() {
       element.style.opacity = "1";
       element.style.transform = "translateY(0)";
       element.style.filter = "blur(0)";
+
+      if (mobile) {
+        const animation = element.animate(
+          [
+            { opacity: 0, transform: "translateY(12px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          {
+            delay: revealDelay,
+            duration: 420,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "both",
+          },
+        );
+
+        animation.addEventListener("finish", () => {
+          if (cancelled) return;
+          element.style.transform = "";
+          animation.cancel();
+        });
+
+        animations.push(animation);
+        return;
+      }
+
       const animation = element.animate(
         [
           { opacity: 0, transform: "translateY(32px)", filter: "blur(9px)" },
@@ -110,7 +136,7 @@ export default function MotionScene() {
 
       animations.push(animation);
 
-      if (element.classList.contains("interactive-card")) {
+      if (!mobile && element.classList.contains("interactive-card")) {
         revealOfferCardParts(element, revealDelay);
       }
     };
@@ -160,8 +186,10 @@ export default function MotionScene() {
         }
 
         element.style.opacity = "0";
-        element.style.transform = "translateY(32px)";
-        element.style.filter = "blur(9px)";
+        element.style.transform = mobile ? "translateY(12px)" : "translateY(32px)";
+        if (!mobile) {
+          element.style.filter = "blur(9px)";
+        }
         observedElements.add(element);
         observer?.observe(element);
       });
@@ -175,7 +203,9 @@ export default function MotionScene() {
     window.addEventListener("pointerdown", startRevealSetup, listenerOptions);
     window.addEventListener("keydown", startRevealSetup, listenerOptions);
 
-    if (idleWindow.requestIdleCallback) {
+    if (mobile) {
+      // On mobile, wait for interaction before animating to protect initial paint.
+    } else if (idleWindow.requestIdleCallback) {
       idleHandle = idleWindow.requestIdleCallback(startRevealSetup, { timeout: 2200 });
     } else {
       timeoutHandle = window.setTimeout(startRevealSetup, 1600);

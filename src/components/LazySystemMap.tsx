@@ -40,7 +40,7 @@ export default function LazySystemMap({ offers }: LazySystemMapProps) {
     <section
       id="systems"
       ref={ref}
-      className="lazy-system-placeholder lazy-section-preview section-shell mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10"
+      className="lazy-system-placeholder lazy-section-preview section-shell section-deferred mx-auto max-w-7xl px-6 py-12 sm:px-8 sm:py-16 lg:px-10"
       aria-label="Systems section preview"
     >
       <div className="lazy-section-preview__panel">
