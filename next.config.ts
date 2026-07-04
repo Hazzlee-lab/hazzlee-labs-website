@@ -59,6 +59,16 @@ const nextConfig: NextConfig = {
     };
     return config;
   },
+  async redirects() {
+    return [
+      {
+        // The concept graduated to the homepage; keep shared links working.
+        source: "/concept-2",
+        destination: "/",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
