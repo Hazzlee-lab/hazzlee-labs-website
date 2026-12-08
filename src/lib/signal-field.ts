@@ -1,8 +1,10 @@
-// A forward camera move through two banks of data. All coordinates and bytes
-// are functions of distance, so scrubbing backwards retraces the exact shot.
+// Each lane transmits one letter of our call sign. A dot or dash is one
+// physical mark, with extra space between repetitions of the letter.
 const MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
-const hex = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
-const BYTES = Array.from({ length: 256 }, (_, i) => hex(i));
+const CALL_SIGN = [
+  ["H", "...."], ["A", ".-"], ["Z", "--.."], ["Z", "--.."], ["L", ".-.."],
+  ["E", "."], ["E", "."], ["L", ".-.."], ["A", ".-"], ["B", "-..."], ["S", "..."],
+] as const;
 
 function noise(seed: number) {
   const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
@@ -14,7 +16,7 @@ const streams = Array.from({ length: 100 }, (_, i) => ({
   side: i % 2 === 0 ? -1 : 1,
   offset: 0.85 + noise(i + 2) * 2.8,
   phase: noise(i + 5),
-  bytes: Array.from({ length: 32 }, (_, j) => BYTES[Math.floor(noise(i * 43 + j) * 256)]),
+  letter: CALL_SIGN[i % CALL_SIGN.length],
 })).sort((a, b) => a.z - b.z);
 
 export function drawSignalField(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
@@ -58,44 +60,8 @@ export function drawSignalField(ctx: CanvasRenderingContext2D, w: number, h: num
     }
   }
 
-  // Calibration rings around the vector brand mark at the vanishing point.
-  const radius = Math.min(w * 0.21, h * 0.26) / (3.4 - 2.8 * t);
-  ctx.save();
-  ctx.translate(cx, horizon);
-  ctx.globalAlpha = Math.min(1, 0.12 + t * 1.8);
-  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 1.4);
-  halo.addColorStop(0, "rgba(36, 159, 201, 0.20)");
-  halo.addColorStop(0.7, "rgba(13, 69, 130, 0.14)");
-  halo.addColorStop(1, "transparent");
-  ctx.fillStyle = halo;
-  ctx.fillRect(-radius * 1.4, -radius * 1.4, radius * 2.8, radius * 2.8);
-  for (const direction of [-1, 1]) {
-    ctx.save();
-    ctx.rotate(direction * (0.25 + t * 0.85));
-    ctx.strokeStyle = direction > 0 ? "#2986cf" : "#76dfff";
-    const r = radius * (direction > 0 ? 1 : 0.82);
-    for (let i = 0; i < 6; i++) {
-      const a = i * Math.PI / 3;
-      ctx.beginPath();
-      ctx.arc(0, 0, r, a + 0.07, a + 0.84);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-  ctx.strokeStyle = "#367cab";
-  ctx.beginPath();
-  for (let i = 0; i < 48; i++) {
-    const angle = i * Math.PI / 24;
-    const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius;
-    const end = i % 4 === 0 ? 1.13 : 1.07;
-    ctx.moveTo(x * 1.045, y * 1.045);
-    ctx.lineTo(x * end, y * end);
-  }
-  ctx.stroke();
-  ctx.restore();
-
   ctx.textAlign = "center";
-  // Fade rear columns before their letters cross a nearer column's ink.
+  // Fade rear lanes before their marks cross a nearer lane.
   const occupied: { x: number; halfWidth: number }[] = [];
   for (const stream of streams) {
     const z = stream.z - travel;
@@ -112,23 +78,44 @@ export function drawSignalField(ctx: CanvasRenderingContext2D, w: number, h: num
     // Include even occluded columns so depth sorting stays stable in motion.
     occupied.push({ x, halfWidth });
     if (visibility <= 0) continue;
-    const pitch = size * 1.62;
+    const pitch = size * 1.34;
     const yFoot = horizon + floor / z;
     const tone = visibility * Math.min(1, 3.5 / z);
-    const length = Math.min(stream.bytes.length, Math.ceil((lens * 2.9 / z) / pitch));
-    const phase = stream.phase + t * 4;
+    const length = Math.min(32, Math.ceil((lens * 2.9 / z) / pitch));
+    const [letter, pattern] = stream.letter;
+    const phase = stream.phase * 7 + t * 12;
     ctx.font = `500 ${size.toFixed(1)}px ${MONO}`;
-    ctx.fillStyle = "#318ccc";
-    ctx.globalAlpha = tone * 0.42;
-    ctx.fillRect(x - size, yFoot + 3, 2 * size, 1);
+    ctx.fillStyle = "#71d7f7";
+    ctx.globalAlpha = tone * 0.76;
+    ctx.fillText(letter, x, yFoot + size * 1.35);
+
+    // At the foot of each lane a packet turns the corner and heads into
+    // the mark. Distance, not a timer, drives both legs of the trip.
+    const route = (stream.phase + t * 2) % 1;
+    const k = (1 - route) ** 2;
+    ctx.globalAlpha = tone * 0.28;
+    ctx.strokeStyle = "#4998cf";
+    ctx.beginPath();
+    ctx.moveTo(x, yFoot);
+    ctx.lineTo(cx + (x - cx) * 0.12, horizon + (yFoot - horizon) * 0.12);
+    ctx.stroke();
+    const packet = Math.max(1.6, size * 0.32 * k);
+    ctx.globalAlpha = tone * Math.sin(route * Math.PI);
+    ctx.fillRect(cx + (x - cx) * k - packet / 2, horizon + (yFoot - horizon) * k, packet, 2);
     for (let j = 0; j < length; j++) {
       const y = yFoot - (j + 1 - phase % 1) * pitch;
       if (y < -pitch || y > h + pitch) continue;
-      const row = (j + Math.floor(phase)) % stream.bytes.length;
-      const head = row % 9 === 2;
-      ctx.globalAlpha = tone * (head ? 0.98 : 0.48 + 0.19 * Math.cos(row));
-      ctx.fillStyle = head ? "#95ecff" : stream.side > 0 ? "#3da8ee" : "#528cfa";
-      ctx.fillText(stream.bytes[row], x, y);
+      const step = j + Math.floor(phase);
+      const symbol = pattern[step % (pattern.length + 2)];
+      if (!symbol) continue;
+      const crest = Math.max(0, Math.cos(j * 0.48 + stream.phase * 6 + t * 9)) ** 4;
+      ctx.globalAlpha = tone * (0.3 + 0.68 * crest);
+      ctx.fillStyle = crest > 0.72 ? "#a3f6ff" : stream.side > 0 ? "#39bdeb" : "#497fec";
+      const unit = Math.max(1.5, size * 0.21);
+      ctx.beginPath();
+      const span = symbol === "-" ? unit * 3.8 : unit;
+      ctx.roundRect(x - span / 2, y - unit / 2, span, unit, unit / 2);
+      ctx.fill();
     }
   }
   ctx.globalAlpha = 1;

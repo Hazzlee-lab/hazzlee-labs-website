@@ -5,7 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import BrandLogo, { BrandHeaderLogo } from "@/components/BrandLogo";
+import { BrandHeaderLogo } from "@/components/BrandLogo";
 import TrackedLink from "@/components/TrackedLink";
 import { drawSignalField } from "@/lib/signal-field";
 import { runScrollTriggerSetup } from "@/lib/scroll-trigger";
@@ -37,6 +37,30 @@ function KineticRow({ text, accent = false, baseDelay = 0 }: { text: string; acc
         ))}
       </span>
     </span>
+  );
+}
+
+// Proportions and angles from the HazzBooks header, without its app caption.
+function HazzOrbit() {
+  return (
+    <svg className="concept2-hero__destination" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#38bdf8" strokeWidth="0.8">
+        <g className="concept2-hero__outer-track">
+          <circle r="112" strokeOpacity=".24" strokeDasharray="1.5 2" />
+          <circle cx="112" r="2.6" fill="#00d3f9" stroke="none" />
+        </g>
+        <g transform="rotate(-34)">
+          <ellipse rx="110" ry="76" strokeOpacity=".55" />
+          <circle cx="110" r="2.7" fill="#00d3f9" stroke="none" />
+        </g>
+        <g transform="rotate(38)">
+          <ellipse rx="64" ry="107" strokeOpacity=".32" />
+          <circle cx="64" r="2.2" fill="#00d3f9" stroke="none" />
+        </g>
+        <path d="M-89 -99h10m-5 -5v10 M101 71h10m-5 -5v10" strokeWidth="1.5" />
+      </g>
+      <image href="/hazzlee-icon.svg" x="-73" y="-73" width="146" height="146" transform="rotate(-8)" />
+    </svg>
   );
 }
 
@@ -123,7 +147,6 @@ export default function Concept2Hero() {
       <div ref={pinRef} className="concept2-hero__pin">
         <div className="concept2-hero__media" aria-hidden="true">
           <canvas ref={canvasRef} className="concept2-hero__canvas" />
-          <BrandLogo variant="icon" decorative className="concept2-hero__destination" />
         </div>
         <div className="concept2-hero__vignette" aria-hidden="true" />
         <div className="concept2-hero__exit" aria-hidden="true" />
@@ -149,15 +172,17 @@ export default function Concept2Hero() {
           </TrackedLink>
         </header>
 
-        <div className="concept2-hero__content">
-          <h1 className="concept2-hero__title">
-            <KineticRow text="HAZZLEE" baseDelay={0} />
-            <KineticRow text="LABS" accent baseDelay={10} />
-          </h1>
-
-          <p className="concept2-hero__copy">
-            Intelligent systems for practical business outcomes.
-          </p>
+        <div className="concept2-hero__stage">
+          <HazzOrbit />
+          <div className="concept2-hero__content">
+            <h1 className="concept2-hero__title">
+              <KineticRow text="HAZZLEE" baseDelay={0} />
+              <KineticRow text="LABS" accent baseDelay={10} />
+            </h1>
+            <p className="concept2-hero__copy">
+              Intelligent systems for practical business outcomes.
+            </p>
+          </div>
         </div>
 
         <div className="concept2-hero__scroll-cue" aria-hidden="true">
@@ -165,7 +190,7 @@ export default function Concept2Hero() {
           scroll to explore
         </div>
         <div className="concept2-hero__legend" aria-hidden="true">
-          <span><b>FIG. 01</b> / SIGNAL FIELD</span>
+          <span><b>CALL SIGN</b> / HAZZLEE LABS</span>
           <span className="concept2-hero__scale">Z-AXIS <i /></span>
         </div>
       </div>

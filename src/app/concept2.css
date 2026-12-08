@@ -61,14 +61,29 @@
   height: 100%;
 }
 
+.concept2-hero__stage {
+  display: contents;
+}
+
 .concept2-hero__destination {
   position: absolute;
+  z-index: 1;
   left: 50%;
   top: 51%;
-  width: calc(min(21vw, 26svh) / (3.4 - 2.8 * var(--dive)));
+  width: min(74vw, 68svh, calc(min(50vw, 66svh) / (3.4 - 2.8 * var(--dive))));
   height: auto;
   transform: translate(-50%, -50%);
-  opacity: clamp(0, (var(--dive) - 0.18) * 4, 1);
+  opacity: clamp(0, (var(--dive) - 0.18) * 4.5, 1);
+  background: radial-gradient(circle, #073760d9 0%, #062342c2 36%, transparent 69%);
+  pointer-events: none;
+}
+
+.concept2-hero__destination image {
+  filter: drop-shadow(0 0 11px #00a1fe40);
+}
+
+.concept2-hero__outer-track {
+  transform: rotate(calc(-25deg + var(--dive) * 130deg));
 }
 
 .concept2-hero__vignette {
@@ -272,6 +287,44 @@
 
   .concept2-hero__copy {
     font-size: 1rem;
+  }
+}
+
+/* Without a pinned title dissolve, give the emblem its own place above the
+   name so it doesn't disappear on phones or obscure reduced-motion copy. */
+@media (max-width: 639px), (prefers-reduced-motion: reduce), (scripting: none) {
+  .concept2-hero__pin {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .concept2-hero__header {
+    width: 100%;
+  }
+
+  .concept2-hero__stage {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(0.5rem, 2svh, 1.5rem);
+    padding: 1rem 1rem max(6rem, 12svh);
+  }
+
+  .concept2-hero__destination {
+    position: relative;
+    inset: auto;
+    width: clamp(6rem, 24svh, 15rem);
+    opacity: 1;
+    transform: none;
+  }
+
+  .concept2-hero__content {
+    min-height: 0;
+    padding: 0;
   }
 }
 
