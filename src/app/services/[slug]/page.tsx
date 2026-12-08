@@ -69,6 +69,7 @@ export default async function ServicePage({
     ],
   };
 
+  // Use document navigation so the lead query is in the URL when the form mounts.
   const contactHref = `/?lead=${encodeURIComponent(service.leadType)}#contact`;
 
   return (
@@ -83,12 +84,12 @@ export default async function ServicePage({
           <Link href="/" className="inline-flex" aria-label="Hazzlee Labs home">
             <BrandLogo variant="wordmark" className="h-5 w-auto opacity-90 sm:h-6" />
           </Link>
-          <Link
+          <a
             href={contactHref}
             className="magnetic-button inline-flex rounded-lg px-3 py-2 text-xs font-semibold text-white sm:rounded-xl sm:px-4 sm:text-sm"
           >
             <span>{service.cta}</span>
-          </Link>
+          </a>
         </header>
 
         <section className="mt-12">
@@ -147,17 +148,17 @@ export default async function ServicePage({
         <section className="mt-14 rounded-[2rem] border border-[rgba(37,99,235,0.22)] bg-[rgba(5,13,26,0.78)] p-6 text-center sm:p-8">
           <p className="brand-eyebrow">Start here</p>
           <h2 className="font-display mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-white">
-            Send the short version of the problem.
+            Tell us what you’re working on.
           </h2>
           <p className="mx-auto mt-4 max-w-xl leading-7 text-slate-300">
             The request form takes two minutes. The reply is a practical review and a clear recommendation.
           </p>
-          <Link
+          <a
             href={contactHref}
             className="magnetic-button mt-7 inline-flex rounded-xl px-6 py-3 text-sm font-bold text-white"
           >
             <span>{service.cta}</span>
-          </Link>
+          </a>
           <p className="mt-5 text-sm leading-6 text-slate-400">
             Prefer email? Reach out at <ContactEmailText className="text-slate-200" />.
           </p>

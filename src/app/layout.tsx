@@ -77,6 +77,7 @@ const jsonLd = {
     "Website design and development",
     "Software systems",
     "Automation workflows",
+    "Video production",
   ],
 };
 

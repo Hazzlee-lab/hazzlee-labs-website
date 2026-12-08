@@ -217,6 +217,55 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     ],
   },
+  {
+    slug: "video-production",
+    name: "Video Production",
+    metaTitle: "Video Production for Brands, Products & Podcasts",
+    metaDescription:
+      "Video production for brand stories, product demos, podcasts, and social cutdowns — from concept and editing to channel-ready delivery.",
+    eyebrow: "Entry offer / video",
+    headline: "Show people what you do, and why it matters.",
+    intro:
+      "Brand videos, product demos, podcast edits, and short-form clips. We help shape the story, produce the edit, and deliver versions for the places your audience actually watches.",
+    leadType: "Video Production",
+    cta: "Discuss a video project",
+    symptoms: {
+      title: "This is the right starting point if",
+      items: [
+        "Your homepage or sales team needs a clearer way to show what you do",
+        "You’re launching a product and need a demo or explainer",
+        "You record podcasts or interviews and want full episodes plus clips worth sharing",
+        "You have footage but need help turning it into a finished piece",
+      ],
+    },
+    included: [
+      {
+        title: "Concept and story",
+        body: "A creative direction, outline or script, and deliverables scoped around the audience and where they’ll watch.",
+      },
+      {
+        title: "Editing and finishing",
+        body: "Editing, motion graphics, captions, and a sound pass, scoped to fit the piece.",
+      },
+      {
+        title: "Channel-ready versions",
+        body: "A finished master and any agreed cutdowns or aspect ratios for your website, YouTube, or social channels.",
+      },
+    ],
+    firstStep: "Start with the audience, the goal, where the video needs to run, and any footage or references you already have.",
+    faqs: [
+      {
+        question: "Can you work with footage we already have?",
+        answer:
+          "Yes. Share what you have, such as interviews, podcast recordings, screen captures, or brand assets. We’ll review what’s usable and what still needs to be created.",
+      },
+      {
+        question: "Can one project produce both a full video and shorter clips?",
+        answer:
+          "Yes. We can scope a main edit alongside shorter versions, with the length, captions, and framing tailored to each channel.",
+      },
+    ],
+  },
 ];
 
 export function getServicePage(slug: string): ServicePage | undefined {

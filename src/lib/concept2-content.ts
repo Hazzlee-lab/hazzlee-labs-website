@@ -1,5 +1,4 @@
-// Content for the standalone /concept-2 route only. Kept separate from the
-// live homepage and from /concept so each experiment can evolve independently.
+// Narrative content for the homepage's Concept 2 sections.
 
 export const concept2OrbitSteps = [
   {
@@ -47,7 +46,16 @@ export const concept2OrbitSteps = [
     body: "Once the system is connected, dashboards and portals make the work visible: what came in, what changed, what needs attention, and what should happen next.",
     tag: "Readable operations",
   },
-];
+  {
+    id: "video",
+    number: "06",
+    label: "06 / CONTENT STUDIO",
+    shortLabel: "Content studio",
+    title: "Video production",
+    body: "Show people what you do with a brand video or product demo, or turn a podcast episode into a full edit and short clips for social.",
+    tag: "Built to be watched",
+  },
+] as const;
 
 export const concept2CredibilityPoints = [
   {

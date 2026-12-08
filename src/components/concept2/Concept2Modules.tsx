@@ -46,14 +46,13 @@ export default function Concept2Modules({ modules }: Concept2ModulesProps) {
   }, []);
 
   return (
-    <section id="modules" data-section-label="Entry Modules" className="concept-section">
+    <section id="modules" data-section-label="Services" className="concept-section">
       <div className="concept-section__head">
-        <span className="concept-eyebrow">Entry modules // deploy</span>
+        <span className="concept-eyebrow">Services // deploy</span>
         <h2 className="concept-section__title">Out of the matrix, into the work.</h2>
         <p className="concept-section__body">
-          Four real entry offers &mdash; rescue, speed, build, audit &mdash; ignite one at a time as you
-          arrive from the dive. Same offers as the live site, staged inside the system you just watched
-          assemble.
+          Rescue a struggling site, improve performance, build a new website, get a technical audit,
+          or produce a video worth watching.
         </p>
       </div>
 

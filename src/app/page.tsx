@@ -66,7 +66,7 @@ export default function Home() {
             Bring the rough version. The job is to make it clear enough to act on.
           </h2>
           <p className="concept-section__body" style={{ marginInline: "auto" }}>
-            Send the short version of what you need to build, fix, automate, audit, or launch.
+            Send the short version of what you need to build, fix, automate, audit, produce, or launch.
           </p>
           <TrackedLink
             href="#contact"

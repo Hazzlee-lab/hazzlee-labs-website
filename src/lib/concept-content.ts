@@ -1,6 +1,4 @@
-// Content for the standalone /concept route only. Deliberately separate from
-// src/lib/services.ts and src/app/page.tsx so the live homepage's copy can
-// change independently and this experiment never has to touch shipped files.
+// Shared service cards plus narrative content for the standalone /concept route.
 import { SERVICE_PAGES } from "@/lib/services";
 import type { LeadType } from "@/lib/leads";
 
@@ -19,6 +17,7 @@ const MODULE_SIGNALS: Record<string, string> = {
   "speed-cleanup": "accelerate",
   "website-design-development": "construct",
   "technical-audit": "diagnose",
+  "video-production": "produce",
 };
 
 const MODULE_CTAS: Record<string, string> = {
@@ -79,7 +78,7 @@ export const conceptProcessSteps = [
 ];
 
 export const conceptStats = [
-  { value: 4, suffix: "", label: "Entry points into the system" },
+  { value: conceptModules.length, suffix: "", label: "Entry points into the system" },
   { value: 4, suffix: "", label: "Phase build process" },
   { value: 1, suffix: "", label: "Founder on every thread" },
   { value: 1, suffix: " business day", label: "Typical first reply", isDaySuffix: true },

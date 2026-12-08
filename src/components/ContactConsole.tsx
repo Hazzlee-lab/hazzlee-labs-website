@@ -105,10 +105,10 @@ export default function ContactConsole({ initialLeadType = "Health Check" }: Con
       <div className="motion-reveal">
         <p className="brand-eyebrow">Start the conversation</p>
         <h2 className="font-display mt-4 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-          Bring the messy idea, broken workflow, fragile site, or system problem.
+          Bring the messy idea, broken workflow, fragile site, or video brief.
         </h2>
         <p className="mt-5 text-lg leading-8 text-slate-300">
-          Use this for software builds, automation systems, technical audits, AI workflow ideas, website rescue, speed cleanup, launch help, or ongoing technical support.
+          Use this for websites, software builds, automation, technical audits, video production, launch help, or ongoing technical support.
         </p>
         <div className="mt-8 rounded-3xl border border-[rgba(37,99,235,0.18)] bg-[rgba(10,17,32,0.68)] p-6 text-sm leading-7 text-slate-300">
           <BrandLogo
@@ -182,14 +182,14 @@ export default function ContactConsole({ initialLeadType = "Health Check" }: Con
           {LEAD_HELPERS[leadType]}
         </div>
         <label className="form-field mt-4 block">
-          <span>Short version of the problem</span>
+          <span>Tell us about the project</span>
           <textarea
             required
             name="message"
             rows={5}
             minLength={10}
             maxLength={2000}
-            placeholder="Tell me what you want to build, fix, automate, audit, or launch."
+            placeholder="Tell us what you want to build, fix, produce, or launch."
             enterKeyHint="send"
           />
         </label>

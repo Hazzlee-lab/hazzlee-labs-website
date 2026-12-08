@@ -47,11 +47,9 @@ export default function ConceptOfferDeck({ modules }: ConceptOfferDeckProps) {
     <section id="modules" data-section-label="Entry Modules" className="concept-section">
       <div className="concept-section__head">
         <span className="concept-eyebrow">Entry modules // deploy</span>
-        <h2 className="concept-section__title">Four doors light up as you approach.</h2>
+        <h2 className="concept-section__title">Find your starting point.</h2>
         <p className="concept-section__body">
-          Same four entry offers as the live site &mdash; rescue, speed, build, audit &mdash; staged as modules that
-          ignite one at a time while you scroll, echoing the &ldquo;walk the corridor&rdquo; shot from the concept
-          brief.
+          Start with a website rescue, speed cleanup, a new build, a technical audit, or video production.
         </p>
       </div>
 
